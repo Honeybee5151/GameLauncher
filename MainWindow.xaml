@@ -1,0 +1,97 @@
+<Window x:Class="GameLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Game Launcher"
+        Width="420" Height="260"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#FF1a1a2e">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0"
+                   Text="REALM LAUNCHER"
+                   FontSize="24" FontWeight="Bold"
+                   Foreground="#FFe0e0e0"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,15"/>
+
+        <!-- Status -->
+        <TextBlock Grid.Row="1"
+                   x:Name="StatusText"
+                   Text="Initializing..."
+                   FontSize="13"
+                   Foreground="#FFaaaaaa"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"/>
+
+        <!-- Progress Bar -->
+        <ProgressBar Grid.Row="2"
+                     x:Name="ProgressBar"
+                     Height="18"
+                     Margin="0,10,0,10"
+                     Minimum="0" Maximum="100" Value="0"
+                     Foreground="#FF4a9eff"
+                     Background="#FF2a2a3e"
+                     BorderBrush="#FF3a3a4e"
+                     BorderThickness="1"/>
+
+        <!-- Play Button -->
+        <Button Grid.Row="3"
+                x:Name="PlayButton"
+                Content="PLAY"
+                FontSize="16" FontWeight="Bold"
+                Height="40"
+                IsEnabled="False"
+                Click="PlayButton_Click"
+                Cursor="Hand">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Background" Value="#FF2a5a2a"/>
+                    <Setter Property="Foreground" Value="#FFe0e0e0"/>
+                    <Setter Property="BorderBrush" Value="#FF3a7a3a"/>
+                    <Setter Property="BorderThickness" Value="1"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        CornerRadius="4">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#FF3a7a3a"/>
+                                    </Trigger>
+                                    <Trigger Property="IsEnabled" Value="False">
+                                        <Setter Property="Background" Value="#FF2a2a3e"/>
+                                        <Setter Property="Foreground" Value="#FF666666"/>
+                                        <Setter Property="BorderBrush" Value="#FF3a3a4e"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Style>
+        </Button>
+
+        <!-- Version Label -->
+        <TextBlock Grid.Row="4"
+                   x:Name="VersionLabel"
+                   Text=""
+                   FontSize="10"
+                   Foreground="#FF555555"
+                   HorizontalAlignment="Right"
+                   Margin="0,5,0,0"/>
+    </Grid>
+</Window>
